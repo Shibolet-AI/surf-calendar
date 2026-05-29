@@ -12,23 +12,15 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --good: #2d6a4f;
-    --good-bg: #d8f3dc;
-    --good-border: #52b788;
-    --mid: #e07a10;
-    --mid-bg: #fff3cd;
-    --mid-border: #f4a261;
-    --weak: #6c757d;
-    --weak-bg: #f1f3f5;
-    --weak-border: #ced4da;
     --primary: #0077b6;
     --primary-dark: #023e8a;
     --surface: #ffffff;
     --bg: #f0f4f8;
     --text: #1b2631;
     --text-muted: #5d6d7e;
+    --border: #cfe2f3;
     --radius: 12px;
-    --shadow: 0 2px 12px rgba(0,0,0,0.1);
+    --shadow: 0 2px 12px rgba(0,0,0,0.08);
   }
 
   body {
@@ -51,7 +43,7 @@
   }
 
   header h1 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.5px; }
-  header p { font-size: 0.85rem; opacity: 0.85; margin-top: 2px; }
+  header p  { font-size: 0.85rem; opacity: 0.85; margin-top: 2px; }
 
   .container { max-width: 680px; margin: 0 auto; padding: 16px; }
 
@@ -65,11 +57,7 @@
 
   .input-card label { font-weight: 600; font-size: 0.9rem; display: block; margin-bottom: 8px; }
 
-  .input-row {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
+  .input-row { display: flex; gap: 8px; flex-wrap: wrap; }
 
   .input-row input {
     flex: 1;
@@ -82,10 +70,7 @@
     transition: border-color 0.2s;
   }
 
-  .input-row input:focus {
-    outline: none;
-    border-color: var(--primary);
-  }
+  .input-row input:focus { outline: none; border-color: var(--primary); }
 
   .btn {
     padding: 10px 18px;
@@ -104,16 +89,21 @@
   .btn-primary { background: var(--primary); color: white; }
   .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
 
-  .btn-success { background: var(--good); color: white; }
-  .btn-success:hover:not(:disabled) { background: #1b4332; }
-
   .btn-outline {
     background: transparent;
     border: 2px solid var(--primary);
     color: var(--primary);
   }
-
   .btn-outline:hover:not(:disabled) { background: #e8f4fd; }
+
+  .btn-cal {
+    background: var(--primary);
+    color: white;
+    padding: 7px 14px;
+    font-size: 0.82rem;
+    border-radius: 6px;
+  }
+  .btn-cal:hover:not(:disabled) { background: var(--primary-dark); }
 
   .status-bar {
     display: flex;
@@ -132,10 +122,7 @@
 
   .status-bar .spot-name { font-weight: 700; color: var(--text); font-size: 1rem; }
 
-  #auth-section {
-    text-align: center;
-    margin-bottom: 16px;
-  }
+  #auth-section { text-align: center; margin-bottom: 16px; }
 
   .google-btn {
     display: inline-flex;
@@ -151,9 +138,7 @@
     box-shadow: 0 1px 4px rgba(0,0,0,0.1);
     transition: box-shadow 0.2s;
   }
-
   .google-btn:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
-
   .google-btn img { width: 20px; height: 20px; }
 
   .auth-status {
@@ -185,39 +170,22 @@
     background: var(--surface);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
-    border-right: 5px solid var(--weak-border);
+    border-right: 4px solid var(--border);
     overflow: hidden;
     transition: transform 0.15s;
   }
 
   .day-card:hover { transform: translateY(-1px); }
-  .day-card.good { border-right-color: var(--good-border); }
-  .day-card.mid { border-right-color: var(--mid-border); }
-  .day-card.weak { border-right-color: var(--weak-border); }
 
   .day-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 12px 16px 8px;
-    flex-wrap: wrap;
-    gap: 6px;
   }
 
-  .day-date { font-weight: 700; font-size: 1rem; }
-  .day-weekday { font-size: 0.8rem; color: var(--text-muted); }
-
-  .quality-badge {
-    padding: 4px 12px;
-    border-radius: 20px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.3px;
-  }
-
-  .good .quality-badge { background: var(--good-bg); color: var(--good); }
-  .mid .quality-badge { background: var(--mid-bg); color: var(--mid); }
-  .weak .quality-badge { background: var(--weak-bg); color: var(--weak); }
+  .day-date    { font-weight: 700; font-size: 1rem; }
+  .day-weekday { font-size: 0.8rem; color: var(--text-muted); margin-top: 1px; }
 
   .day-stats {
     display: grid;
@@ -236,7 +204,7 @@
   .stat-value {
     font-size: 1.05rem;
     font-weight: 700;
-    color: var(--text);
+    color: var(--primary-dark);
     display: block;
   }
 
@@ -247,29 +215,15 @@
     display: block;
   }
 
-  .good .stat-value { color: var(--good); }
-  .mid .stat-value { color: var(--mid); }
-
   .day-footer {
     padding: 10px 16px;
     display: flex;
     justify-content: flex-end;
   }
 
-  .btn-cal {
-    padding: 7px 14px;
-    font-size: 0.82rem;
-    border-radius: 6px;
-  }
-
-  .good .btn-cal { background: var(--good); color: white; }
-  .mid .btn-cal { background: var(--mid); color: white; }
-  .weak .btn-cal { background: #adb5bd; color: white; cursor: default; }
-
   .spinner {
     display: inline-block;
-    width: 18px;
-    height: 18px;
+    width: 18px; height: 18px;
     border: 3px solid rgba(255,255,255,0.3);
     border-top-color: white;
     border-radius: 50%;
@@ -325,7 +279,7 @@
 
 <header>
   <h1>🏄 Surf Calendar</h1>
-  <p>תחזית גלים חכמה ויומן גלישה אישי</p>
+  <p>תחזית גלים ויומן גלישה אישי</p>
 </header>
 
 <div class="container">
@@ -349,7 +303,7 @@
   </div>
 
   <div id="auth-section">
-    <button class="google-btn" onclick="signIn()" id="signin-btn">
+    <button class="google-btn" onclick="signIn()">
       <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" />
       התחבר עם Google Calendar
     </button>
@@ -358,7 +312,7 @@
   <div id="days-section" style="display:none">
     <div class="days-header">
       <h2>📅 10 הימים הקרובים</h2>
-      <button class="btn btn-success" id="add-all-btn" onclick="addAllGoodDays()">➕ כל הימים הטובים</button>
+      <button class="btn btn-primary" id="add-all-btn" onclick="addAllDays()">➕ הכנס את כל הימים</button>
     </div>
     <div id="days-container"></div>
   </div>
@@ -384,9 +338,8 @@ const MONTHS = ['ינואר','פברואר','מרץ','אפריל','מאי','יו
 let tokenClient = null;
 let accessToken = null;
 let currentDays = [];
-let currentSpotId = null;
 
-// ── Auth ────────────────────────────────────────────────────────────────────
+// ── Auth ─────────────────────────────────────────────────────────────────────
 function initGSI() {
   if (!window.google) { setTimeout(initGSI, 300); return; }
   tokenClient = google.accounts.oauth2.initTokenClient({
@@ -395,7 +348,8 @@ function initGSI() {
     callback: (resp) => {
       if (resp.error) { showToast('שגיאת התחברות: ' + resp.error); return; }
       accessToken = resp.access_token;
-      renderAuthStatus();
+      document.getElementById('auth-section').innerHTML =
+        `<div class="auth-status">✅ מחובר ל-Google Calendar</div>`;
     }
   });
 }
@@ -405,14 +359,7 @@ function signIn() {
   tokenClient.requestAccessToken();
 }
 
-function renderAuthStatus() {
-  const sec = document.getElementById('auth-section');
-  if (accessToken) {
-    sec.innerHTML = `<div class="auth-status">✅ מחובר ל-Google Calendar</div>`;
-  }
-}
-
-// ── Fetch Forecast ───────────────────────────────────────────────────────────
+// ── Fetch ─────────────────────────────────────────────────────────────────────
 function extractSpotId(input) {
   input = input.trim();
   const m = input.match(/windguru\.cz\/(\d+)/i) || input.match(/^(\d+)$/);
@@ -420,17 +367,13 @@ function extractSpotId(input) {
 }
 
 async function fetchForecast(refresh = false) {
-  const urlInput = document.getElementById('spot-url').value;
-  const spotId = extractSpotId(urlInput);
-
+  const spotId = extractSpotId(document.getElementById('spot-url').value);
   clearError();
 
   if (!spotId) {
     showError('לא נמצא מזהה ספוט. הכנס קישור כמו windguru.cz/734 או מספר ספוט בלבד.');
     return;
   }
-
-  currentSpotId = spotId;
 
   const apiUrl = `https://www.windguru.cz/int/iapi.php?q=forecast&id_spot=${spotId}&id_model=3&rundef=auto&initstr=auto&hr_height=10&nr_hours=240&wind_units=knots&source=spot&lang=en`;
   const proxyUrl = PROXY + encodeURIComponent(apiUrl);
@@ -445,11 +388,9 @@ async function fetchForecast(refresh = false) {
 
     if (!data || !data.fcst) throw new Error('פורמט נתונים לא תקין מ-Windguru');
 
-    const days = aggregateDays(data);
-    currentDays = days;
-
-    const spotName = (data.spot && data.spot.spot_name) ? data.spot.spot_name : `Spot #${spotId}`;
-    renderDays(days, spotName);
+    currentDays = aggregateDays(data);
+    const spotName = data.spot?.spot_name || `Spot #${spotId}`;
+    renderDays(currentDays);
     updateStatusBar(spotName);
 
   } catch (e) {
@@ -459,22 +400,20 @@ async function fetchForecast(refresh = false) {
   }
 }
 
-// ── Data Aggregation ─────────────────────────────────────────────────────────
+// ── Aggregation ───────────────────────────────────────────────────────────────
 function aggregateDays(data) {
   const fcst = data.fcst;
-  const hours = fcst.hours || [];
-  const htsgw = fcst.HTSGW || [];
+  const hours   = fcst.hours   || [];
+  const htsgw   = fcst.HTSGW   || [];
   const windspd = fcst.WINDSPD || [];
   const winddir = fcst.WINDDIR || [];
-  const perpw = fcst.PERPW || [];
+  const perpw   = fcst.PERPW   || [];
 
-  // initdate is UTC string like "2025010106" or ISO
-  const initDate = data.fcst.initdate || data.model_run_utc || new Date().toISOString();
+  const initDate = fcst.initdate || data.model_run_utc || new Date().toISOString();
   let base;
   try {
-    // Try parsing as "YYYYMMDDHH"
     if (/^\d{10}$/.test(initDate)) {
-      const y = initDate.slice(0,4), mo = initDate.slice(4,6), d = initDate.slice(6,8), h = initDate.slice(8,10);
+      const [y, mo, d, h] = [initDate.slice(0,4), initDate.slice(4,6), initDate.slice(6,8), initDate.slice(8,10)];
       base = new Date(`${y}-${mo}-${d}T${h}:00:00Z`);
     } else {
       base = new Date(initDate);
@@ -485,82 +424,63 @@ function aggregateDays(data) {
 
   for (let i = 0; i < hours.length; i++) {
     const dt = new Date(base.getTime() + hours[i] * 3600 * 1000);
-    const dayKey = dt.toISOString().slice(0, 10);
-
-    if (!byDay[dayKey]) byDay[dayKey] = { ht: [], ws: [], wd: [], pp: [], date: dt };
-    if (htsgw[i] != null) byDay[dayKey].ht.push(htsgw[i]);
-    if (windspd[i] != null) byDay[dayKey].ws.push(windspd[i]);
-    if (winddir[i] != null) byDay[dayKey].wd.push(winddir[i]);
-    if (perpw[i] != null) byDay[dayKey].pp.push(perpw[i]);
+    const key = dt.toISOString().slice(0, 10);
+    if (!byDay[key]) byDay[key] = { ht: [], ws: [], wd: [], pp: [] };
+    if (htsgw[i]   != null) byDay[key].ht.push(htsgw[i]);
+    if (windspd[i] != null) byDay[key].ws.push(windspd[i]);
+    if (winddir[i] != null) byDay[key].wd.push(winddir[i]);
+    if (perpw[i]   != null) byDay[key].pp.push(perpw[i]);
   }
 
-  const keys = Object.keys(byDay).sort().slice(0, DAYS_COUNT);
+  const avg = arr => arr.length ? arr.reduce((a,b)=>a+b,0)/arr.length : null;
+  const avgDir = arr => {
+    if (!arr.length) return null;
+    const sin = arr.reduce((s,v) => s + Math.sin(v*Math.PI/180), 0) / arr.length;
+    const cos = arr.reduce((s,v) => s + Math.cos(v*Math.PI/180), 0) / arr.length;
+    return ((Math.atan2(sin, cos) * 180 / Math.PI) + 360) % 360;
+  };
 
-  return keys.map(k => {
-    const d = byDay[k];
-    const avg = arr => arr.length ? arr.reduce((a,b)=>a+b,0)/arr.length : null;
-    const avgDir = arr => {
-      if (!arr.length) return null;
-      const sin = arr.reduce((s,v) => s + Math.sin(v*Math.PI/180), 0)/arr.length;
-      const cos = arr.reduce((s,v) => s + Math.cos(v*Math.PI/180), 0)/arr.length;
-      return ((Math.atan2(sin,cos)*180/Math.PI) + 360) % 360;
-    };
-    const ht = avg(d.ht);
-    const ws = avg(d.ws);
-    const wd = avgDir(d.wd);
-    const pp = avg(d.pp);
-    const dateObj = new Date(k + 'T12:00:00');
-    return { dateKey: k, dateObj, ht, ws, wd, pp, quality: getQuality(ht, ws, wd) };
-  });
+  return Object.keys(byDay).sort().slice(0, DAYS_COUNT).map(k => ({
+    dateKey: k,
+    dateObj: new Date(k + 'T12:00:00'),
+    ht: avg(byDay[k].ht),
+    ws: avg(byDay[k].ws),
+    wd: avgDir(byDay[k].wd),
+    pp: avg(byDay[k].pp),
+  }));
 }
 
-function getQuality(ht, ws, wd) {
-  if (ht == null || ws == null) return 'weak';
-  if (ht >= 1.2 && ws <= 20 && wd != null && wd >= 200 && wd <= 360) return 'good';
-  if (ht >= 0.7 && ws <= 28) return 'mid';
-  return 'weak';
-}
-
-// ── Rendering ────────────────────────────────────────────────────────────────
+// ── Rendering ─────────────────────────────────────────────────────────────────
 function degToCompass(deg) {
   if (deg == null) return '—';
   const dirs = ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
   return dirs[Math.round(deg / 22.5) % 16];
 }
 
-function fmt(v, dec=1, unit='') {
-  if (v == null) return '—';
-  return v.toFixed(dec) + (unit ? ' '+unit : '');
+function fmt(v, dec = 1) {
+  return v == null ? '—' : v.toFixed(dec);
 }
 
 function hebrewDate(d) {
-  const day = d.getDate();
-  const month = MONTHS[d.getMonth()];
-  return `${day} ב${month}`;
+  return `${d.getDate()} ב${MONTHS[d.getMonth()]}`;
 }
 
-function renderDays(days, spotName) {
+function renderDays(days) {
   const container = document.getElementById('days-container');
   container.innerHTML = '';
-
   document.getElementById('days-section').style.display = 'block';
   document.getElementById('empty-state').style.display = 'none';
 
   days.forEach((d, i) => {
-    const qLabel = d.quality === 'good' ? '🟢 טוב' : d.quality === 'mid' ? '🟡 בינוני' : '⚪ חלש';
-    const qClass = d.quality;
     const weekday = WEEKDAYS[d.dateObj.getDay()];
-    const canAdd = d.quality !== 'weak';
-
     const card = document.createElement('div');
-    card.className = `day-card ${qClass}`;
+    card.className = 'day-card';
     card.innerHTML = `
       <div class="day-header">
         <div>
           <div class="day-date">${hebrewDate(d.dateObj)}</div>
           <div class="day-weekday">יום ${weekday}</div>
         </div>
-        <div class="quality-badge">${qLabel}</div>
       </div>
       <div class="day-stats">
         <div class="stat">
@@ -581,10 +501,7 @@ function renderDays(days, spotName) {
         </div>
       </div>
       <div class="day-footer">
-        ${canAdd
-          ? `<button class="btn btn-cal" onclick="addToCalendar(${i}, this)">📅 ליומן</button>`
-          : `<button class="btn btn-cal weak" disabled>📅 ליומן</button>`
-        }
+        <button class="btn btn-cal" onclick="addToCalendar(${i}, this)">📅 ליומן</button>
       </div>
     `;
     container.appendChild(card);
@@ -594,44 +511,39 @@ function renderDays(days, spotName) {
 function updateStatusBar(spotName) {
   document.getElementById('status-bar').style.display = 'flex';
   document.getElementById('spot-name-display').textContent = '📍 ' + spotName;
-  const now = new Date();
-  document.getElementById('last-update').textContent = 'עדכון אחרון: ' + now.toLocaleTimeString('he-IL');
+  document.getElementById('last-update').textContent =
+    'עדכון אחרון: ' + new Date().toLocaleTimeString('he-IL');
 }
 
-// ── Google Calendar ──────────────────────────────────────────────────────────
+// ── Google Calendar ───────────────────────────────────────────────────────────
 function buildEventBody(day) {
   const weekday = WEEKDAYS[day.dateObj.getDay()];
-  const qHe = day.quality === 'good' ? 'טוב' : day.quality === 'mid' ? 'בינוני' : 'חלש';
   return `תחזית גלישה - ${hebrewDate(day.dateObj)} (${weekday})\n\n` +
     `🌊 גלים: ${fmt(day.ht)} מטר\n` +
-    `💨 רוח: ${fmt(day.ws,0)} קנוטים מכיוון ${degToCompass(day.wd)} (${fmt(day.wd,0)}°)\n` +
-    `⏱️ תקופה: ${fmt(day.pp,0)} שניות\n` +
-    `📊 איכות: ${qHe}\n\n` +
+    `💨 רוח: ${fmt(day.ws, 0)} קנוטים מכיוון ${degToCompass(day.wd)} (${fmt(day.wd, 0)}°)\n` +
+    `⏱️ תקופה: ${fmt(day.pp, 0)} שניות\n\n` +
     `נוצר על ידי Surf Calendar 🏄`;
 }
 
 async function addToCalendar(index, btn) {
   if (!accessToken) { signIn(); return; }
   const day = currentDays[index];
-  const dateStr = day.dateKey;
 
   btn.disabled = true;
-  const orig = btn.textContent;
   btn.innerHTML = '<span class="spinner"></span>';
 
   const event = {
     summary: `🏄 גלישה - ${hebrewDate(day.dateObj)}`,
     description: buildEventBody(day),
-    start: { dateTime: `${dateStr}T06:00:00`, timeZone: 'Asia/Jerusalem' },
-    end:   { dateTime: `${dateStr}T10:00:00`, timeZone: 'Asia/Jerusalem' },
-    colorId: day.quality === 'good' ? '2' : '5'
+    start: { dateTime: `${day.dateKey}T06:00:00`, timeZone: 'Asia/Jerusalem' },
+    end:   { dateTime: `${day.dateKey}T10:00:00`, timeZone: 'Asia/Jerusalem' },
   };
 
   try {
     const res = await fetch('https://www.googleapis.com/calendar/v3/calendars/primary/events', {
       method: 'POST',
       headers: { Authorization: 'Bearer ' + accessToken, 'Content-Type': 'application/json' },
-      body: JSON.stringify(event)
+      body: JSON.stringify(event),
     });
     if (!res.ok) {
       const err = await res.json();
@@ -642,40 +554,37 @@ async function addToCalendar(index, btn) {
     btn.style.background = '#198754';
     showToast(`✅ ${hebrewDate(day.dateObj)} נוסף ליומן`);
   } catch(e) {
-    btn.textContent = orig;
+    btn.textContent = '📅 ליומן';
     btn.disabled = false;
     showToast('שגיאה: ' + e.message);
   }
 }
 
-async function addAllGoodDays() {
+async function addAllDays() {
   if (!accessToken) { signIn(); return; }
-  const goodDays = currentDays.filter(d => d.quality === 'good' || d.quality === 'mid');
-  if (!goodDays.length) { showToast('אין ימים טובים/בינוניים להוסיף'); return; }
-
   const btn = document.getElementById('add-all-btn');
   btn.disabled = true;
   btn.textContent = 'מוסיף...';
 
+  const cardBtns = document.querySelectorAll('.btn-cal');
   let added = 0;
   for (let i = 0; i < currentDays.length; i++) {
-    if (currentDays[i].quality === 'good' || currentDays[i].quality === 'mid') {
-      const cardBtn = document.querySelectorAll('.btn-cal')[i];
-      if (cardBtn && !cardBtn.disabled) await addToCalendar(i, cardBtn);
+    if (cardBtns[i] && !cardBtns[i].disabled) {
+      await addToCalendar(i, cardBtns[i]);
       added++;
       await new Promise(r => setTimeout(r, 300));
     }
   }
 
   btn.textContent = `✅ נוספו ${added} ימים`;
-  setTimeout(() => { btn.disabled = false; btn.textContent = '➕ כל הימים הטובים'; }, 3000);
+  setTimeout(() => { btn.disabled = false; btn.textContent = '➕ הכנס את כל הימים'; }, 3000);
 }
 
-// ── UI Helpers ───────────────────────────────────────────────────────────────
+// ── Helpers ───────────────────────────────────────────────────────────────────
 function setLoading(on) {
   const btn = document.querySelector('.btn-primary');
-  if (on) { btn.innerHTML = '<span class="spinner"></span> טוען...'; btn.disabled = true; }
-  else { btn.innerHTML = '🔍 טען תחזית'; btn.disabled = false; }
+  btn.innerHTML = on ? '<span class="spinner"></span> טוען...' : '🔍 טען תחזית';
+  btn.disabled = on;
 }
 
 function showError(msg) {
@@ -695,17 +604,14 @@ function showToast(msg) {
   toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
 }
 
-// ── Enter key ────────────────────────────────────────────────────────────────
 document.getElementById('spot-url').addEventListener('keydown', e => {
   if (e.key === 'Enter') fetchForecast();
 });
 
-// ── PWA Service Worker ───────────────────────────────────────────────────────
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 
-// ── Init ─────────────────────────────────────────────────────────────────────
 window.addEventListener('load', initGSI);
 </script>
 </body>
